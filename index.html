@@ -3,395 +3,1064 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IEEE UDGAMA - Guntur Subsection, Amaravati</title>
-    <meta name="description" content="Official portal for IEEE UDGAMA, organized by IEEE Guntur Subsection, Amaravati. Join our Poster Competition, Ideation Pitching, and Coding Contests.">
+    <title>IEEE UDGAMA 2026 | Guntur Subsection Student Congress</title>
     
-    <!-- Load Tailwind CSS -->
+    <!-- SEO & Razorpay required meta tags -->
+    <meta name="description" content="IEEE UDGAMA 2026 - Empowering future engineers through innovation, leadership, and IEEE excellence. Join us for the ultimate Student Congress focused on Cognitive Networks, 6G, and AI.">
+    <meta name="keywords" content="IEEE, UDGAMA 2026, Guntur Subsection, Tech Event, Hackathon, Razorpay Event, Amaravati, Cognitive Networks, 6G, LBRCE, Chalapathi">
+    <meta name="author" content="IEEE Guntur Subsection">
+    
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Configure Tailwind theme -->
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
                         ieee: {
                             blue: '#00629B',
-                            dark: '#002855',
-                            light: '#E2F1F8'
+                            dark: '#050B14',
+                            card: '#0A1628',
+                            accent: '#00B5E2',
+                            gold: '#F2A900',
+                            purple: '#702F8A'
                         }
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'blob-reverse': 'blob-reverse 12s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        'blob-reverse': {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(-30px, 50px) scale(1.2)' },
+                            '66%': { transform: 'translate(20px, -20px) scale(0.8)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
                     }
                 }
             }
         }
     </script>
-    
-    <!-- Load Inter font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body {
+            background-color: #050B14;
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 98, 155, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 181, 226, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(112, 47, 138, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .glass {
+            background: rgba(10, 22, 40, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #00B5E2 0%, #00629B 50%, #F2A900 100%);
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 40px rgba(0, 181, 226, 0.2);
+            border-color: rgba(0, 181, 226, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050B14; }
+        ::-webkit-scrollbar-thumb { background: #00629B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00B5E2; }
+        
+        /* Custom scrollbar for small lists */
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+
+        /* Hide elements initially for scroll animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Accordion */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .accordion-item.active .accordion-content { max-height: 800px; }
+        .accordion-item.active .accordion-icon { transform: rotate(180deg); }
+
+        /* Tab Transitions */
+        .tab-content { display: none; animation: fadeIn 0.5s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        }
+
+        /* Registration Soon Tooltip */
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 140px;
+            background-color: #F2A900;
+            color: #000;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .tooltip .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #F2A900 transparent transparent transparent;
+        }
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+<body class="antialiased selection:bg-ieee-accent selection:text-white">
 
-    <!-- Navigation -->
-    <nav class="bg-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <!-- Placeholder for Logo -->
-                    <div class="flex-shrink-0 flex items-center font-bold text-2xl text-ieee-blue">
-                        <span class="mr-2 border-r-2 border-ieee-blue pr-2">IEEE</span>
-                        <span>UDGAMA</span>
+    <nav class="fixed w-full z-50 transition-all duration-300 border-b border-transparent" id="navbar">
+        <div class="absolute inset-0 bg-[#050B14]/80 backdrop-blur-md opacity-0 transition-opacity duration-300" id="nav-bg"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Area -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-ieee-blue to-ieee-accent flex items-center justify-center font-display font-bold text-xl shadow-[0_0_20px_rgba(0,181,226,0.4)] border border-white/20">
+                        U
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-xl tracking-wider leading-none">UDGAMA <span class="text-ieee-gold">26</span></h1>
+                        <p class="text-[10px] text-gray-400 tracking-widest uppercase">IEEE Guntur</p>
                     </div>
                 </div>
-                <div class="hidden sm:ml-6 sm:flex sm:space-x-8 sm:items-center">
-                    <a href="#about" class="text-gray-700 hover:text-ieee-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
-                    <a href="#events" class="text-gray-700 hover:text-ieee-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Events</a>
-                    <a href="#contact" class="text-gray-700 hover:text-ieee-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
-                    <a href="#policies" class="text-gray-700 hover:text-ieee-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Policies</a>
-                    <button class="bg-ieee-blue text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-ieee-dark transition-colors shadow-sm cursor-not-allowed opacity-80" title="Registration Opening Soon">Register Now</button>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex space-x-8 items-center bg-white/5 px-6 py-2 rounded-full border border-white/10 backdrop-blur-sm">
+                    <a href="#about" class="text-sm font-medium text-gray-300 hover:text-white hover:text-shadow-glow transition-all">Theme</a>
+                    <a href="#schedule" class="text-sm font-medium text-gray-300 hover:text-white hover:text-shadow-glow transition-all">Itinerary</a>
+                    <a href="#tracks" class="text-sm font-medium text-gray-300 hover:text-white hover:text-shadow-glow transition-all">Tracks</a>
+                    <a href="#legal" class="text-sm font-medium text-gray-300 hover:text-white hover:text-shadow-glow transition-all">Legal</a>
                 </div>
-                
-                <!-- Mobile menu button -->
-                <div class="flex items-center sm:hidden">
-                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                        <span class="sr-only">Open main menu</span>
-                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
+
+                <!-- Registration Button (Opening Soon State) -->
+                <div class="hidden lg:flex tooltip relative">
+                    <button class="px-6 py-2.5 rounded-full bg-white/10 text-white font-bold text-sm border border-white/20 cursor-not-allowed flex items-center gap-2 opacity-80">
+                        Get Passes <i class="fas fa-lock text-xs text-gray-400"></i>
+                    </button>
+                    <span class="tooltip-text">Registrations Open Soon</span>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none p-2 relative z-50">
+                        <i class="fas fa-bars text-2xl" id="menu-icon"></i>
                     </button>
                 </div>
             </div>
         </div>
-
-        <!-- Mobile menu -->
-        <div class="sm:hidden hidden bg-white border-t border-gray-200" id="mobile-menu">
-            <div class="pt-2 pb-3 space-y-1">
-                <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-ieee-blue hover:bg-gray-50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About</a>
-                <a href="#events" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-ieee-blue hover:bg-gray-50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Events</a>
-                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-ieee-blue hover:bg-gray-50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
-                <a href="#policies" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-ieee-blue hover:bg-gray-50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Policies</a>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="fixed inset-0 bg-[#050B14]/95 backdrop-blur-xl z-40 hidden flex-col items-center justify-center gap-8 opacity-0 transition-opacity duration-300">
+            <a href="#about" class="text-2xl font-display font-bold text-white hover:text-ieee-accent transition-colors mobile-link">Theme & About</a>
+            <a href="#schedule" class="text-2xl font-display font-bold text-white hover:text-ieee-accent transition-colors mobile-link">Event Schedule</a>
+            <a href="#tracks" class="text-2xl font-display font-bold text-white hover:text-ieee-accent transition-colors mobile-link">Technical Tracks</a>
+            <a href="#legal" class="text-2xl font-display font-bold text-white hover:text-ieee-accent transition-colors mobile-link">Policies & Legal</a>
+            <div class="mt-4 text-center">
+                <span class="block text-ieee-gold text-sm font-bold uppercase tracking-widest mb-2">Notice</span>
+                <span class="px-8 py-4 rounded-full bg-white/5 border border-white/10 text-gray-400 font-bold text-lg cursor-not-allowed">Registrations Open Soon</span>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="relative bg-ieee-dark text-white overflow-hidden">
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center opacity-20"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative z-10">
-            <div class="text-center">
-                <p class="text-base font-semibold text-blue-300 tracking-wide uppercase mb-2">IEEE Guntur Subsection, Amaravati Presents</p>
-                <h1 class="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl mb-6">
-                    <span class="block">IEEE UDGAMA</span>
-                    <span class="block text-blue-400 text-3xl sm:text-4xl mt-2">Fostering Innovation & Excellence</span>
+    <header class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
+        <!-- Animated Background Orbs -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-ieee-blue rounded-full mix-blend-screen filter blur-[100px] opacity-30 animate-blob"></div>
+        <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-ieee-purple rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob-reverse"></div>
+        
+        <div class="absolute inset-0 grid-bg z-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center mt-10">
+            
+            <!-- Cloudinary Banner Integration -->
+            <div class="w-full max-w-5xl mx-auto mb-12 animate-fade-in-up relative group z-20">
+                <div class="absolute -inset-2 bg-gradient-to-r from-ieee-blue via-ieee-accent to-ieee-purple rounded-2xl blur-lg opacity-40 group-hover:opacity-80 transition duration-1000 group-hover:duration-200"></div>
+                <div class="relative rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 bg-ieee-dark">
+                    <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1784550687/Udgama_banner_cleghg.jpg" alt="IEEE UDGAMA 2026 Official Banner" class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-[1.02]">
+                    
+                    <!-- Overlay Gradient to blend with background slightly -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#050B14] via-transparent to-transparent opacity-60 pointer-events-none"></div>
+                </div>
+            </div>
+            
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-6 animate-fade-in-up drop-shadow-2xl" style="animation-delay: 0.2s;">
+                    The Future of <br/><span class="text-gradient">Cognitive Networks</span>
                 </h1>
-                <p class="mt-3 max-w-md mx-auto text-base text-gray-300 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
-                    Join the premier technical gathering in Amaravati. Participate in exciting competitions, pitch your ideas, and showcase your coding and design skills to industry leaders and peers.
+                
+                <p class="mt-4 text-lg md:text-xl text-gray-300 mb-10 animate-fade-in-up font-light max-w-2xl mx-auto" style="animation-delay: 0.3s;">
+                    Empowering future engineers through innovation, leadership, and IEEE excellence. Join the ultimate Student Sub-Section Congress.
                 </p>
-                <div class="mt-10 max-w-sm mx-auto sm:max-w-none sm:flex sm:justify-center">
-                    <div class="space-y-4 sm:space-y-0 sm:inline-grid sm:grid-cols-2 sm:gap-5">
-                        <a href="#events" class="flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-ieee-dark bg-white hover:bg-gray-50 shadow-lg transition-transform transform hover:-translate-y-1">
-                            Explore Events
-                        </a>
-                        <a href="#contact" class="flex items-center justify-center px-8 py-3 border border-white text-base font-medium rounded-md text-white hover:bg-white hover:bg-opacity-10 transition-colors">
-                            Contact Organizers
-                        </a>
+                
+                <!-- Dynamic Countdown -->
+                <div class="glass-card rounded-2xl p-6 md:p-8 mb-12 animate-fade-in-up inline-block border-ieee-blue/30" style="animation-delay: 0.4s;">
+                    <p class="text-xs text-ieee-accent font-bold tracking-widest uppercase mb-4 text-center">Congress Commences In</p>
+                    <div class="flex gap-4 md:gap-8 justify-center text-center" id="countdown">
+                        <div class="flex flex-col">
+                            <span class="text-3xl md:text-5xl font-display font-bold text-white" id="days">00</span>
+                            <span class="text-[10px] md:text-xs text-gray-400 uppercase mt-1">Days</span>
+                        </div>
+                        <span class="text-3xl md:text-5xl font-bold text-white/20">:</span>
+                        <div class="flex flex-col">
+                            <span class="text-3xl md:text-5xl font-display font-bold text-white" id="hours">00</span>
+                            <span class="text-[10px] md:text-xs text-gray-400 uppercase mt-1">Hours</span>
+                        </div>
+                        <span class="text-3xl md:text-5xl font-bold text-white/20">:</span>
+                        <div class="flex flex-col">
+                            <span class="text-3xl md:text-5xl font-display font-bold text-white" id="minutes">00</span>
+                            <span class="text-[10px] md:text-xs text-gray-400 uppercase mt-1">Mins</span>
+                        </div>
+                        <span class="text-3xl md:text-5xl font-bold text-white/20 hidden sm:block">:</span>
+                        <div class="flex-col hidden sm:flex">
+                            <span class="text-3xl md:text-5xl font-display font-bold text-ieee-accent" id="seconds">00</span>
+                            <span class="text-[10px] md:text-xs text-gray-400 uppercase mt-1">Secs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.5s;">
+                    <div class="tooltip relative">
+                        <button class="px-8 py-4 rounded-lg bg-[#111827] text-gray-400 font-bold border border-gray-700 cursor-not-allowed flex items-center gap-2">
+                            <i class="fas fa-lock"></i> Registrations Open Soon
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Area -->
-    <main class="flex-grow">
-        
-        <!-- About Section -->
-        <section id="about" class="py-16 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="lg:text-center mb-12">
-                    <h2 class="text-base text-ieee-blue font-semibold tracking-wide uppercase">About The Event</h2>
-                    <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                        What is IEEE UDGAMA?
-                    </p>
-                </div>
-                <div class="bg-ieee-light rounded-2xl p-8 md:p-12 shadow-sm border border-blue-100">
-                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                        <strong>IEEE UDGAMA</strong> is a flagship event organized by the <strong>IEEE Guntur Subsection, Amaravati</strong>. It is designed to provide a dynamic platform for students, researchers, and early-career professionals to demonstrate their technical prowess, innovative thinking, and problem-solving abilities.
-                    </p>
-                    <p class="text-lg text-gray-700 leading-relaxed">
-                        Through a series of carefully curated competitions—ranging from visual communication in poster presentations to rigorous algorithmic challenges in coding contests—UDGAMA aims to bridge the gap between academic learning and real-world application, fostering a community of future technology leaders in the Amaravati region.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Events Section -->
-        <section id="events" class="py-20 bg-gray-50 relative">
-            <!-- Decorative background element -->
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-ieee-light via-ieee-blue to-ieee-dark opacity-20"></div>
-            
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-sm text-ieee-blue font-bold tracking-widest uppercase mb-3">Technical Competitions</h2>
-                    <p class="mt-2 text-4xl leading-tight font-extrabold text-gray-900 sm:text-5xl">
-                        Featured Events
-                    </p>
-                    <div class="w-24 h-1 bg-ieee-blue mx-auto mt-6 rounded-full opacity-80"></div>
-                    <p class="mt-6 max-w-2xl text-lg text-gray-600 mx-auto">
-                        Challenge yourself, showcase your expertise, and compete with the brightest minds in the region across three distinct technical domains.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                    <!-- Event 1: Poster Competition -->
-                    <div class="group relative bg-white rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 flex flex-col transform hover:-translate-y-2 cursor-pointer">
-                        <!-- Top Accent Line -->
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-blue-400 rounded-t-2xl opacity-80 group-hover:opacity-100 transition-opacity"></div>
-                        
-                        <div class="p-8 flex-grow flex flex-col">
-                            <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-                                </svg>
-                            </div>
-                            
-                            <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Poster Competition</h3>
-                            <p class="text-gray-600 mb-6 flex-grow leading-relaxed text-sm">
-                                Visually communicate complex technical concepts or research findings. Distill your knowledge into an engaging, clear, and aesthetically pleasing format.
-                            </p>
-                            
-                            <ul class="mb-8 space-y-3 text-sm text-gray-500 flex-grow">
-                                <li class="flex items-start">
-                                    <svg class="w-5 h-5 mr-3 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                    <span><strong>Format:</strong> A0 size, standard layout</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg class="w-5 h-5 mr-3 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                                    <span><strong>Team Size:</strong> 1 to 2 members</span>
-                                </li>
-                            </ul>
-
-                            <div class="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
-                                <div>
-                                    <span class="block text-[10px] text-gray-400 uppercase tracking-wider font-bold mb-1">Registration Fee</span>
-                                    <span class="text-xl font-extrabold text-gray-900">₹150</span>
-                                </div>
-                                <button class="px-4 py-2 bg-white text-gray-700 text-sm font-semibold rounded-lg group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors border border-gray-200 group-hover:border-blue-200 shadow-sm">
-                                    Details &rarr;
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Event 2: Ideation / Pitching -->
-                    <div class="group relative bg-white rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 flex flex-col transform hover:-translate-y-2 cursor-pointer">
-                        <!-- Top Accent Line -->
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-purple-500 rounded-t-2xl opacity-80 group-hover:opacity-100 transition-opacity"></div>
-                        
-                        <div class="p-8 flex-grow flex flex-col">
-                            <div class="w-16 h-16 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                                </svg>
-                            </div>
-                            
-                            <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors">Ideation / Pitching</h3>
-                            <p class="text-gray-600 mb-6 flex-grow leading-relaxed text-sm">
-                                Have a groundbreaking idea? Pitch it to a panel of experts. We are looking for innovative, feasible solutions to contemporary problems.
-                            </p>
-                            
-                            <ul class="mb-8 space-y-3 text-sm text-gray-500 flex-grow">
-                                <li class="flex items-start">
-                                    <svg class="w-5 h-5 mr-3 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                    <span><strong>Domains:</strong> AI, IoT, Sustainability</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg class="w-5 h-5 mr-3 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                    <span><strong>Time limit:</strong> 7 mins pitch + Q&A</span>
-                                </li>
-                            </ul>
-
-                            <div class="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
-                                <div>
-                                    <span class="block text-[10px] text-gray-400 uppercase tracking-wider font-bold mb-1">Registration Fee</span>
-                                    <span class="text-xl font-extrabold text-gray-900">₹200</span>
-                                </div>
-                                <button class="px-4 py-2 bg-white text-gray-700 text-sm font-semibold rounded-lg group-hover:bg-purple-50 group-hover:text-purple-700 transition-colors border border-gray-200 group-hover:border-purple-200 shadow-sm">
-                                    Details &rarr;
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Event 3: Coding / Design Contest -->
-                    <div class="group relative bg-white rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 flex flex-col transform hover:-translate-y-2 cursor-pointer">
-                        <!-- Top Accent Line -->
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-ieee-blue rounded-t-2xl opacity-80 group-hover:opacity-100 transition-opacity"></div>
-                        
-                        <div class="p-8 flex-grow flex flex-col">
-                            <div class="w-16 h-16 bg-blue-50 text-ieee-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-ieee-blue group-hover:text-white transition-all duration-300 shadow-sm">
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                                </svg>
-                            </div>
-                            
-                            <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-ieee-blue transition-colors">Coding Contest</h3>
-                            <p class="text-gray-600 mb-6 flex-grow leading-relaxed text-sm">
-                                Test your logical thinking and programming prowess. Solve complex algorithmic challenges under strict time pressure.
-                            </p>
-                            
-                            <ul class="mb-8 space-y-3 text-sm text-gray-500 flex-grow">
-                                <li class="flex items-start">
-                                    <svg class="w-5 h-5 mr-3 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                    <span><strong>Format:</strong> 3 algorithmic problems</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <svg class="w-5 h-5 mr-3 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                                    <span><strong>Languages:</strong> C, C++, Java, Python</span>
-                                </li>
-                            </ul>
-
-                            <div class="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
-                                <div>
-                                    <span class="block text-[10px] text-gray-400 uppercase tracking-wider font-bold mb-1">Registration Fee</span>
-                                    <span class="text-xl font-extrabold text-gray-900">₹250</span>
-                                </div>
-                                <button class="px-4 py-2 bg-white text-gray-700 text-sm font-semibold rounded-lg group-hover:bg-ieee-light group-hover:text-ieee-dark transition-colors border border-gray-200 group-hover:border-blue-200 shadow-sm">
-                                    Details &rarr;
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Legal & Policies Section (Crucial for Razorpay) -->
-        <section id="policies" class="py-16 bg-white border-t border-gray-200">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-extrabold text-gray-900">Legal & Policies</h2>
-                    <p class="mt-4 text-gray-500">Please review our terms and policies before registering.</p>
-                </div>
-
-                <!-- Tabs (Simple CSS only implementation for static site) -->
-                <div class="space-y-8">
-                    <!-- Terms and Conditions -->
-                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-                        <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">Terms and Conditions</h3>
-                        <div class="text-sm text-gray-600 space-y-3 h-48 overflow-y-auto pr-4 custom-scrollbar">
-                            <p><strong>1. Introduction</strong><br>Welcome to the IEEE UDGAMA event portal. By registering for our events, you agree to comply with and be bound by the following terms and conditions of use.</p>
-                            <p><strong>2. Event Registration</strong><br>Registration is subject to availability. The organizing committee reserves the right to accept or reject any registration.</p>
-                            <p><strong>3. Code of Conduct</strong><br>All participants must adhere to the IEEE Code of Ethics. Harassment, discrimination, or cheating in any form will result in immediate disqualification.</p>
-                            <p><strong>4. Intellectual Property</strong><br>Participants retain ownership of the ideas they pitch. However, by participating, you grant IEEE Guntur Subsection the right to publish photographs and general descriptions of the winning entries.</p>
-                            <p><strong>5. Modifications</strong><br>The organizers reserve the right to modify event schedules, rules, or prizes without prior notice if circumstances dictate.</p>
-                        </div>
-                    </div>
-
-                    <!-- Privacy Policy -->
-                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-                        <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">Privacy Policy</h3>
-                        <div class="text-sm text-gray-600 space-y-3 h-48 overflow-y-auto pr-4 custom-scrollbar">
-                            <p><strong>1. Information Collection</strong><br>We collect personal information such as name, email address, phone number, and institution name when you register for IEEE UDGAMA events.</p>
-                            <p><strong>2. Use of Information</strong><br>The information collected is used solely for event organization, communication regarding the event, certificate generation, and maintaining records for the IEEE Guntur Subsection.</p>
-                            <p><strong>3. Data Protection</strong><br>We implement appropriate security measures to protect your personal information against unauthorized access or disclosure.</p>
-                            <p><strong>4. Sharing of Data</strong><br>We do not sell, trade, or rent your personal identification information to third parties. Data may be shared with payment gateways (like Razorpay) strictly for processing transaction fees.</p>
-                        </div>
-                    </div>
-
-                    <!-- Cancellation & Refund -->
-                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-                        <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">Cancellation & Refund Policy</h3>
-                        <div class="text-sm text-gray-600 space-y-3">
-                            <p><strong>1. Cancellation by Participant</strong><br>Registration fees for IEEE UDGAMA events are generally <strong>non-refundable</strong> once paid. However, cancellation requests made at least 7 days prior to the event date may be considered for a partial refund (50%) under exceptional circumstances, at the sole discretion of the organizing committee.</p>
-                            <p><strong>2. Cancellation by Organizer</strong><br>In the rare event that IEEE UDGAMA or a specific competition is canceled by the organizers, a full refund of the registration fee will be initiated to the original method of payment within 7-10 business days.</p>
-                            <p><strong>3. Refund Processing</strong><br>Approved refunds will be processed through the original payment gateway (Razorpay). Please allow 5-7 working days for the amount to reflect in your account after processing.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer / Contact Section -->
-    <footer id="contact" class="bg-gray-900 text-white pt-16 pb-8 border-t-4 border-ieee-blue">
+    <section id="about" class="py-24 relative reveal">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                <!-- About Info -->
-                <div>
-                    <div class="flex items-center font-bold text-2xl text-white mb-4">
-                        <span class="mr-2 border-r-2 border-blue-400 pr-2">IEEE</span>
-                        <span>UDGAMA</span>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative group">
+                    <div class="absolute inset-0 bg-ieee-blue/20 blur-3xl rounded-full"></div>
+                    <div class="glass-card border border-white/10 rounded-2xl p-8 relative z-10 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-ieee-accent/10 rounded-bl-full -z-10"></div>
+                        <h3 class="text-2xl font-display font-bold mb-6 flex items-center gap-3">
+                            <i class="fas fa-network-wired text-ieee-accent"></i> Core Themes
+                        </h3>
+                        <ul class="space-y-6">
+                            <li class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 text-ieee-gold shadow-[0_0_15px_rgba(242,169,0,0.2)]">
+                                    <i class="fas fa-wifi"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">6G Technologies</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Exploring next-gen air interfaces and integrated sensing & communication.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 text-ieee-accent shadow-[0_0_15px_rgba(0,181,226,0.2)]">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">Explainable AI</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Bridging the gap between machine learning black boxes and human understanding.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 text-ieee-purple shadow-[0_0_15px_rgba(112,47,138,0.2)]">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">ML in Cyberspace</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Securing decentralized edge-networks and smart infrastructures.</p>
+                                </div>
+                            </li>
+                        </ul>
                     </div>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Organized by the IEEE Guntur Subsection, Amaravati.<br>
-                        Dedicated to advancing technology for humanity.
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <span class="text-ieee-gold font-bold tracking-widest uppercase text-sm mb-2 block">The Concept</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Driven by <span class="text-gradient">Self-Learning AI</span></h2>
+                    <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                        The 2026 IEEE Student Sub-Section Congress focuses heavily on the concept of <strong class="text-white">"Cognitive Networks"</strong>. 
+                        This highly academic yet profoundly exciting theme is tailored for engineers, designers, and developers ready to shape the next decade of technology.
                     </p>
+                    <div class="flex gap-4">
+                        <div class="glass-card px-4 py-3 rounded-lg border-l-4 border-ieee-blue flex-1 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">400+</div>
+                            <div class="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Delegates</div>
+                        </div>
+                        <div class="glass-card px-4 py-3 rounded-lg border-l-4 border-ieee-accent flex-1 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">2</div>
+                            <div class="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Campuses</div>
+                        </div>
+                        <div class="glass-card px-4 py-3 rounded-lg border-l-4 border-ieee-gold flex-1 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">3</div>
+                            <div class="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Tech Tracks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="py-24 bg-black/40 border-y border-white/5 relative reveal">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-ieee-accent font-bold tracking-widest uppercase text-sm">August 7-8, 2026</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-2">Event <span class="text-gradient">Itinerary</span></h2>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Two days of intensive learning, networking, and competition across Guntur and Mylavaram.</p>
+            </div>
+
+            <!-- Custom Tabs -->
+            <div class="flex justify-center mb-10">
+                <div class="glass-card p-1.5 rounded-full inline-flex relative border border-white/10">
+                    <button class="tab-btn active px-8 py-3 rounded-full text-sm font-bold transition-all z-10 text-white bg-gradient-to-r from-ieee-blue to-ieee-blue/60 border border-ieee-blue shadow-lg" onclick="switchTab('day1')">
+                        Day 1: Aug 7 (Chalapathi)
+                    </button>
+                    <button class="tab-btn px-8 py-3 rounded-full text-sm font-bold transition-all z-10 text-gray-400 hover:text-white border border-transparent" onclick="switchTab('day2')">
+                        Day 2: Aug 8 (LBRCE)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Day 1 Content (Chalapathi) -->
+            <div id="day1" class="tab-content active animate-fade-in-up">
+                <div class="glass-card rounded-2xl p-8 border border-white/10 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
+                        <i class="fas fa-university text-9xl"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-display font-bold text-white mb-1">Chalapathi Institute of Technology</h3>
+                        <p class="text-ieee-accent text-sm mb-8 font-medium">Guntur, Andhra Pradesh</p>
+                        
+                        <div class="space-y-8">
+                            <div class="flex gap-6 items-start group">
+                                <div class="w-24 shrink-0 text-right">
+                                    <span class="text-white font-bold block">Morning</span>
+                                    <span class="text-xs text-gray-500">Pre-Event</span>
+                                </div>
+                                <div class="w-4 h-4 rounded-full bg-ieee-blue border-4 border-[#050B14] shrink-0 mt-1 relative z-10 shadow-[0_0_10px_#00629B] group-hover:scale-125 transition-transform"></div>
+                                <div class="pb-6 border-b border-white/10 w-full">
+                                    <h4 class="text-lg font-bold text-white group-hover:text-ieee-blue transition-colors">Pre-event Technical Workshops</h4>
+                                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">Deep dive into foundational concepts for the next day's hackathons. Focus areas include introduction to 6G principles and basic AI model implementation.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-6 items-start group">
+                                <div class="w-24 shrink-0 text-right">
+                                    <span class="text-white font-bold block">Afternoon</span>
+                                    <span class="text-xs text-gray-500">Showcase</span>
+                                </div>
+                                <div class="w-4 h-4 rounded-full bg-ieee-accent border-4 border-[#050B14] shrink-0 mt-1 relative z-10 shadow-[0_0_10px_#00B5E2] group-hover:scale-125 transition-transform"></div>
+                                <div class="pb-6 border-b border-white/10 w-full">
+                                    <h4 class="text-lg font-bold text-white group-hover:text-ieee-accent transition-colors">Student Branch Showcase</h4>
+                                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">IEEE Student Branch Best Practices Showcase & Volunteer Recognition Ceremony. Presenting successful projects from across the subsection.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-6 items-start group">
+                                <div class="w-24 shrink-0 text-right">
+                                    <span class="text-white font-bold block">Evening</span>
+                                    <span class="text-xs text-gray-500">Networking</span>
+                                </div>
+                                <div class="w-4 h-4 rounded-full bg-ieee-gold border-4 border-[#050B14] shrink-0 mt-1 relative z-10 shadow-[0_0_10px_#F2A900] group-hover:scale-125 transition-transform"></div>
+                                <div class="w-full">
+                                    <h4 class="text-lg font-bold text-white group-hover:text-ieee-gold transition-colors">Networking & Society Interactions</h4>
+                                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">Women in Engineering (WIE) Networking Corner, Young Professionals (YP) Interaction, and SIGHT Humanitarian Technology Showcase.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 Content (LBRCE) - Exact PDF Data -->
+            <div id="day2" class="tab-content animate-fade-in-up">
+                <div class="glass-card rounded-2xl p-8 md:p-12 border border-ieee-accent/30 shadow-[0_0_40px_rgba(0,181,226,0.1)] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
+                        <i class="fas fa-bolt text-9xl"></i>
+                    </div>
+                    
+                    <div class="relative z-10 mb-10 border-b border-white/10 pb-6">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+                            <div>
+                                <h3 class="text-2xl md:text-3xl font-display font-bold text-white">Lakireddy Bali Reddy College of Engineering</h3>
+                                <p class="text-ieee-accent mt-1 font-medium"><i class="fas fa-map-marker-alt mr-2"></i>Mylavaram, Krishna District (Autonomous)</p>
+                            </div>
+                            <span class="bg-gradient-to-r from-ieee-blue to-ieee-accent text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg self-start md:self-auto tracking-wider">
+                                MAIN EVENT - AUG 8
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/20 before:to-transparent">
+                        
+                        <!-- Timeline Item 1 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-8">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#050B14] bg-gray-300 text-gray-800 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                <i class="fas fa-id-badge text-sm"></i>
+                            </div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] glass p-5 rounded-xl border border-white/10 hover:border-white/30 transition-colors">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-bold text-white text-lg">Registration & Breakfast</h4>
+                                    <span class="text-sm font-bold text-ieee-accent font-display bg-ieee-accent/10 px-2 py-1 rounded">08:30 AM</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Kit Distribution, Informal Networking, and IEEE Exhibition setup.</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 2 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-8">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#050B14] bg-white text-ieee-blue shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 shadow-[0_0_15px_rgba(255,255,255,0.4)]">
+                                <i class="fas fa-microphone-alt text-sm"></i>
+                            </div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] glass p-5 rounded-xl border border-white/10 hover:border-ieee-blue transition-colors">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-bold text-white text-lg">Inaugural Ceremony</h4>
+                                    <span class="text-sm font-bold text-ieee-accent font-display bg-ieee-accent/10 px-2 py-1 rounded">09:30 AM</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Welcome, Lamp Lighting, Presidential Address, Chief Guest Address.</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 3 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-8">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#050B14] bg-ieee-blue text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                <i class="fas fa-satellite-dish text-sm"></i>
+                            </div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] glass p-5 rounded-xl border border-white/10 hover:border-ieee-blue transition-colors">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-bold text-white text-lg">Keynote I: 6G Technologies</h4>
+                                    <span class="text-sm font-bold text-ieee-accent font-display bg-ieee-accent/10 px-2 py-1 rounded">10:30 AM</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Deep dive into "6G Technologies & Beyond" by industry experts.</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 4 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-8">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#050B14] bg-ieee-purple text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                <i class="fas fa-chart-network text-sm"></i>
+                            </div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] glass p-5 rounded-xl border border-white/10 hover:border-ieee-purple transition-colors">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-bold text-white text-lg">Keynote II & Panel</h4>
+                                    <span class="text-sm font-bold text-ieee-accent font-display bg-ieee-accent/10 px-2 py-1 rounded">11:15 AM</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Data Analytics Keynote followed by Panel on Industry Advancements.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline Item 5 (Lunch) -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-8">
+                            <div class="flex items-center justify-center w-8 h-8 rounded-full border-4 border-[#050B14] bg-gray-600 text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                <i class="fas fa-utensils text-xs"></i>
+                            </div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] text-center py-2">
+                                <span class="text-gray-500 text-sm font-bold border-b border-gray-700 pb-1">01:00 PM - Networking Lunch</span>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 6 (Highlight) -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-8">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full border-4 border-[#050B14] bg-gradient-to-r from-ieee-gold to-orange-500 text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 shadow-[0_0_20px_rgba(242,169,0,0.4)]">
+                                <i class="fas fa-trophy text-lg"></i>
+                            </div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-3rem)] glass-card p-6 rounded-xl border border-ieee-gold/50 shadow-[0_0_20px_rgba(242,169,0,0.1)]">
+                                <div class="flex flex-col mb-3">
+                                    <span class="text-sm font-bold text-ieee-gold font-display mb-1">02:00 PM - 03:30 PM</span>
+                                    <h4 class="font-bold text-white text-xl">Parallel Technical Competitions</h4>
+                                </div>
+                                <ul class="space-y-2 text-sm text-gray-300">
+                                    <li><i class="fas fa-chevron-right text-ieee-gold text-xs mr-2"></i><strong>Track A:</strong> Poster Competition</li>
+                                    <li><i class="fas fa-chevron-right text-ieee-gold text-xs mr-2"></i><strong>Track B:</strong> Ideation / Pitching</li>
+                                    <li><i class="fas fa-chevron-right text-ieee-gold text-xs mr-2"></i><strong>Track C:</strong> Coding & Design Contest</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 7 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#050B14] bg-gray-300 text-gray-800 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                <i class="fas fa-flag-checkered text-sm"></i>
+                            </div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] glass p-5 rounded-xl border border-white/10">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-bold text-white text-lg">Valedictory</h4>
+                                    <span class="text-sm font-bold text-ieee-accent font-display bg-ieee-accent/10 px-2 py-1 rounded">03:45 PM</span>
+                                </div>
+                                <p class="text-sm text-gray-400">Prizes, Recognition, and National Anthem.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tracks" class="py-24 relative reveal overflow-hidden">
+        <!-- Background Grid -->
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-ieee-gold font-bold tracking-widest uppercase text-sm border border-ieee-gold/30 bg-ieee-gold/10 px-4 py-1.5 rounded-full inline-block mb-4">Day 2 Exclusives</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-2">Parallel <span class="text-gradient">Technical Tracks</span></h2>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto text-lg">Choose your battlefield. Showcase your expertise in research, ideation, or hardcore problem solving to win from the prize pools.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Track A: Poster -->
+                <div class="glass-card rounded-2xl p-8 border border-white/10 hover-glow transition-all duration-300 flex flex-col relative overflow-hidden group bg-[#0A1628]/80">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all"></div>
+                    
+                    <div class="w-14 h-14 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 mb-6 text-2xl border border-blue-500/30">
+                        <i class="fas fa-file-image"></i>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-xs font-bold tracking-wider text-blue-400 uppercase">Track A</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Poster Competition</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">Visual research presentations on cutting-edge topics. First and Second prizes available.</p>
+                    
+                    <ul class="space-y-3 text-sm text-gray-300 mb-8 flex-grow">
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-blue-400 mt-0.5"></i> <span>6G Air Interface</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-blue-400 mt-0.5"></i> <span>Integrated Sensing & Comm</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-blue-400 mt-0.5"></i> <span>Explainable AI & Gen AI</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-blue-400 mt-0.5"></i> <span>Machine Learning in Cyberspace</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-blue-400 mt-0.5"></i> <span>AI for Power Systems</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-blue-400 mt-0.5"></i> <span>Reconfigurable Intelligence Surfaces</span></li>
+                    </ul>
+                    
+                    <div class="bg-blue-900/20 rounded-lg p-4 mt-auto border border-blue-500/20">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-400">Prize Pool</span>
+                            <span class="font-bold text-white text-lg">₹3,500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track B: Pitching (Highlight based on PDF) -->
+                <div class="glass-card rounded-2xl p-8 border border-ieee-accent/40 shadow-[0_10px_40px_rgba(0,181,226,0.15)] hover-glow transition-all duration-300 flex flex-col relative transform lg:-translate-y-4 bg-gradient-to-b from-[#0A1628] to-[#050B14]">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-ieee-blue to-ieee-accent text-white text-[10px] font-bold px-5 py-1.5 rounded-full shadow-lg tracking-wider">
+                        PREMIER TRACK
+                    </div>
+
+                    <div class="w-14 h-14 rounded-xl bg-ieee-accent/20 flex items-center justify-center text-ieee-accent mb-6 text-2xl border border-ieee-accent/30 mt-2">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-xs font-bold tracking-wider text-ieee-accent uppercase">Track B</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Ideation / Pitching</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Pitch breakthrough concepts exclusively from our curated list below:</p>
+                    
+                    <!-- Scrollable list for the specific PDF pitching topics -->
+                    <ul class="space-y-3 text-[13px] text-gray-300 mb-8 flex-grow h-64 overflow-y-auto pr-3 custom-scrollbar">
+                        <li class="p-3 rounded-lg bg-white/5 border border-white/5 hover:border-ieee-accent/30 transition-colors">
+                            <strong class="text-white block mb-1">1. "HoloClinic"</strong> 
+                            <span class="text-gray-400">6G-Enabled Real-Time Holographic Telemedicine</span>
+                        </li>
+                        <li class="p-3 rounded-lg bg-white/5 border border-white/5 hover:border-ieee-accent/30 transition-colors">
+                            <strong class="text-white block mb-1">2. AI-Adaptive BCIs</strong> 
+                            <span class="text-gray-400">Brain-Computer Interfaces for the Metaverse</span>
+                        </li>
+                        <li class="p-3 rounded-lg bg-white/5 border border-white/5 hover:border-ieee-accent/30 transition-colors">
+                            <strong class="text-white block mb-1">3. "ReflectAI"</strong> 
+                            <span class="text-gray-400">Dynamic RIS Network as a Service</span>
+                        </li>
+                        <li class="p-3 rounded-lg bg-white/5 border border-white/5 hover:border-ieee-accent/30 transition-colors">
+                            <strong class="text-white block mb-1">4. "GuardianEdge"</strong> 
+                            <span class="text-gray-400">Decentralized Edge-AI Security for Smart Homes</span>
+                        </li>
+                        <li class="p-3 rounded-lg bg-white/5 border border-white/5 hover:border-ieee-accent/30 transition-colors">
+                            <strong class="text-white block mb-1">5. "ShadowMap"</strong> 
+                            <span class="text-gray-400">6G Semantic Video Compression for Fleet Logistics</span>
+                        </li>
+                        <li class="p-3 rounded-lg bg-white/5 border border-white/5 hover:border-ieee-accent/30 transition-colors">
+                            <strong class="text-white block mb-1">6. "SafeTraffic"</strong> 
+                            <span class="text-gray-400">AI-ISAC Collision Avoidance for Intersections</span>
+                        </li>
+                        <li class="p-3 rounded-lg bg-white/5 border border-white/5 hover:border-ieee-accent/30 transition-colors">
+                            <strong class="text-white block mb-1">7. "AgriPulse"</strong> 
+                            <span class="text-gray-400">6G Micro-Climate & Crop Health Mapping</span>
+                        </li>
+                        <li class="p-3 rounded-lg bg-white/5 border border-white/5 hover:border-ieee-accent/30 transition-colors">
+                            <strong class="text-white block mb-1">8. "TwinFactory"</strong> 
+                            <span class="text-gray-400">Instant 6G Digital Twins for Agile Manufacturing</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="bg-gradient-to-r from-ieee-blue/20 to-ieee-accent/20 rounded-lg p-4 mt-auto border border-ieee-accent/30">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-300 font-medium">Prize Pool</span>
+                            <span class="font-bold text-white text-lg">₹3,500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track C: Coding/Design -->
+                <div class="glass-card rounded-2xl p-8 border border-white/10 hover-glow transition-all duration-300 flex flex-col relative overflow-hidden group bg-[#0A1628]/80">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/20 transition-all"></div>
+                    
+                    <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400 mb-6 text-2xl border border-purple-500/30">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-xs font-bold tracking-wider text-purple-400 uppercase">Track C</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Coding / Design</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">Discipline-specific intense problem solving for core engineering branches.</p>
+                    
+                    <div class="space-y-4 mb-8 flex-grow">
+                        <div class="glass p-4 rounded-xl border border-white/5 hover:bg-white/5 transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i class="fas fa-code text-purple-400"></i>
+                                <h5 class="font-bold text-white text-sm">Coding Contest</h5>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed">Algorithmic programming specifically designed for Computer Science and Allied branches.</p>
+                        </div>
+                        <div class="glass p-4 rounded-xl border border-white/5 hover:bg-white/5 transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i class="fas fa-drafting-compass text-orange-400"></i>
+                                <h5 class="font-bold text-white text-sm">Design Contest</h5>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed">Specific engineering design challenges for CIVIL, MECH, EEE, and ECE students.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-900/20 rounded-lg p-4 mt-auto border border-purple-500/20">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-400">Prize Pool</span>
+                            <span class="font-bold text-white text-lg">TBA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="py-24 bg-gradient-to-b from-transparent to-[#0A1628] relative border-t border-white/5 reveal">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-ieee-accent font-bold tracking-widest uppercase text-sm mb-2 block">Registration</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Secure Your Pass</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">One pass gives you access to both campuses, all keynotes, your chosen technical track, delegate kits, and working meals.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto relative">
+                <!-- BG Glow -->
+                <div class="absolute inset-0 bg-gradient-to-r from-ieee-blue/20 to-ieee-purple/20 blur-[100px] -z-10 rounded-full"></div>
+
+                <!-- IEEE Member Tier (PDF Budget: ₹200) -->
+                <div class="glass-card p-8 rounded-3xl border border-white/10 relative flex flex-col hover-glow transition-all duration-300">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">IEEE Member</h3>
+                        <p class="text-sm text-gray-400">For verified IEEE Student Members.</p>
+                    </div>
+                    <div class="mb-8 flex items-baseline gap-2">
+                        <span class="text-5xl font-display font-bold text-white">₹200</span>
+                        <span class="text-gray-400 text-sm">/ student</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check-circle text-ieee-accent"></i> 2-Day Event Access</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check-circle text-ieee-accent"></i> Participation in 1 Tech Track</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check-circle text-ieee-accent"></i> Official Delegate Kit (Pen, Notepad, ID)</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check-circle text-ieee-accent"></i> Working Lunch & Snacks included</li>
+                    </ul>
+                    
+                    <!-- Disabled Button State -->
+                    <button class="w-full py-4 rounded-xl bg-[#111827] text-gray-400 font-bold border border-gray-700 cursor-not-allowed flex items-center justify-center gap-2">
+                        <i class="fas fa-lock"></i> Opening Soon
+                    </button>
+                </div>
+                
+                <!-- Non-Member Tier (PDF Budget: ₹250) -->
+                <div class="glass-card p-8 rounded-3xl border border-ieee-accent/50 relative flex flex-col bg-ieee-blue/5 shadow-[0_0_40px_rgba(0,181,226,0.15)] transform md:-translate-y-4">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-ieee-accent text-[#050B14] text-xs font-bold px-5 py-1.5 rounded-full shadow-lg tracking-wide uppercase whitespace-nowrap">
+                        Standard Access
+                    </div>
+                    <div class="mb-8 mt-2">
+                        <h3 class="text-2xl font-bold text-white mb-2">Non-IEEE Student</h3>
+                        <p class="text-sm text-gray-400">Open to students from any institution.</p>
+                    </div>
+                    <div class="mb-8 flex items-baseline gap-2">
+                        <span class="text-5xl font-display font-bold text-white">₹250</span>
+                        <span class="text-gray-400 text-sm">/ student</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check-circle text-ieee-accent"></i> 2-Day Event Access</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check-circle text-ieee-accent"></i> Participation in 1 Tech Track</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check-circle text-ieee-accent"></i> Official Delegate Kit (Pen, Notepad, ID)</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check-circle text-ieee-accent"></i> Working Lunch & Snacks included</li>
+                    </ul>
+                    
+                    <!-- Disabled Button State -->
+                    <button class="w-full py-4 rounded-xl bg-gradient-to-r from-gray-800 to-gray-700 text-gray-400 font-bold shadow-lg cursor-not-allowed flex items-center justify-center gap-2 opacity-80">
+                        <i class="fas fa-lock"></i> Opening Soon
+                    </button>
+                </div>
+            </div>
+
+            <!-- Razorpay Trust Badges -->
+            <div class="mt-12 flex flex-col items-center justify-center border-t border-white/10 pt-8">
+                <p class="text-sm text-gray-400 mb-4">Payments Will Be Processed Securely By</p>
+                <div class="flex items-center gap-4 text-white bg-white/5 px-8 py-4 rounded-full border border-white/10 backdrop-blur-sm grayscale opacity-70">
+                    <span class="font-bold tracking-wider text-xl">RAZORPAY</span>
+                    <div class="w-px h-6 bg-white/20 mx-2"></div>
+                    <i class="fab fa-cc-visa text-2xl"></i>
+                    <i class="fab fa-cc-mastercard text-2xl"></i>
+                    <i class="fab fa-google-pay text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="legal" class="py-24 bg-[#050B14] border-t border-white/10 relative reveal">
+        <!-- Abstract BG -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTU0LjYyNyAwTDYwIDUuMzczSDB2LTVoNTQuNjI3em0tMjAgMEw0MCA1LjM3M0gwdi01aDM0LjYyN3ptLTIwIDBMMjAgNS4zNzNIMHYtNWgxNC42Mjd6IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDMpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4=')] opacity-30 pointer-events-none"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <i class="fas fa-balance-scale text-4xl text-ieee-accent mb-4"></i>
+                <h2 class="text-3xl font-display font-bold">Legal & Policies</h2>
+                <p class="text-gray-400 mt-2">Transparent policies maintained for participant trust and merchant compliance.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Terms & Conditions -->
+                <div class="accordion-item glass-card rounded-xl">
+                    <button class="w-full px-8 py-6 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                        <span class="font-bold text-white text-lg flex items-center gap-3"><i class="fas fa-file-contract text-ieee-accent"></i> Terms & Conditions</span>
+                        <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+                            <i class="fas fa-chevron-down accordion-icon text-ieee-accent transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="accordion-content px-8 bg-black/40 rounded-b-xl border-t border-white/5">
+                        <div class="py-6 text-sm text-gray-300 space-y-4 leading-relaxed">
+                            <p><strong class="text-white">1. Registration Validity:</strong> Registration is valid only for the named individual. Tickets are strictly non-transferable.</p>
+                            <p><strong class="text-white">2. Code of Conduct:</strong> Participants must adhere to the global IEEE Code of Ethics. Disruptive behavior, cheating in hackathons, or harassment will result in immediate removal without refund.</p>
+                            <p><strong class="text-white">3. Intellectual Property:</strong> Any ideas, algorithms, or code pitched during Track B or Track C remain the exclusive Intellectual Property (IP) of the student creators. Organizers may photograph/record the event for promotional purposes only.</p>
+                            <p><strong class="text-white">4. Dispute Resolution:</strong> Any disputes arising will be subject to the exclusive jurisdiction of the competent courts in Guntur, Andhra Pradesh, India.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Policy -->
+                <div class="accordion-item glass-card rounded-xl">
+                    <button class="w-full px-8 py-6 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                        <span class="font-bold text-white text-lg flex items-center gap-3"><i class="fas fa-user-shield text-ieee-accent"></i> Privacy Policy</span>
+                        <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+                            <i class="fas fa-chevron-down accordion-icon text-ieee-accent transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="accordion-content px-8 bg-black/40 rounded-b-xl border-t border-white/5">
+                        <div class="py-6 text-sm text-gray-300 space-y-4 leading-relaxed">
+                            <p><strong class="text-white">1. Data Collection:</strong> We collect essential information (Names, Contact Numbers, Email IDs, IEEE Member IDs, and Institutional details) solely for event logistics, access control, and certificate generation.</p>
+                            <p><strong class="text-white">2. Data Usage & Sharing:</strong> Your data is used exclusively by IEEE Guntur Subsection and the event host institutions (Chalapathi & LBRCE). We strictly do not sell or rent data to third-party marketers.</p>
+                            <p><strong class="text-white">3. Payment Security:</strong> All financial transactions are securely processed by Razorpay. The organizers do not process, store, or have access to your credit/debit card numbers, CVVs, or UPI PINs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cancellation & Refund Policy -->
+                <div class="accordion-item glass-card rounded-xl">
+                    <button class="w-full px-8 py-6 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                        <span class="font-bold text-white text-lg flex items-center gap-3"><i class="fas fa-undo-alt text-ieee-accent"></i> Cancellation & Refund Policy</span>
+                        <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+                            <i class="fas fa-chevron-down accordion-icon text-ieee-accent transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="accordion-content px-8 bg-black/40 rounded-b-xl border-t border-white/5">
+                        <div class="py-6 text-sm text-gray-300 space-y-4 leading-relaxed">
+                            <div class="p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-200 mb-4 flex gap-3">
+                                <i class="fas fa-exclamation-triangle mt-1"></i>
+                                <div>
+                                    <strong class="block mb-1">Standard Policy</strong>
+                                    Given the upfront costs for kits and meals based on headcounts, all registrations are <strong>strictly non-refundable</strong> once successfully processed.
+                                </div>
+                            </div>
+                            <p><strong class="text-white">Exceptions (Event Cancellation):</strong> If the entire event is cancelled by the IEEE Guntur Subsection organizers due to unforeseen circumstances, a 100% refund will be automatically initiated to the original payment source.</p>
+                            <p><strong class="text-white">Duplicate Payments:</strong> In the case of an accidental double charge due to network failure, please contact our support email within 48 hours. Upon successful verification of gateway logs, the duplicate amount will be refunded within 7-10 business days via Razorpay dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#02050A] border-t border-white/10 pt-20 pb-8 relative overflow-hidden">
+        <!-- Abstract Footer Background -->
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-gradient-to-tl from-ieee-blue/10 to-transparent rounded-tl-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+                
+                <!-- Branding -->
+                <div class="md:col-span-4">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-ieee-blue to-ieee-accent flex items-center justify-center font-display font-bold text-2xl text-white shadow-[0_0_15px_rgba(0,181,226,0.3)]">U</div>
+                        <div>
+                            <span class="font-display font-bold text-2xl text-white leading-none block">UDGAMA 26</span>
+                            <span class="text-xs text-ieee-accent tracking-widest uppercase font-bold">IEEE Guntur</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 pr-4">
+                        The ultimate gathering for engineering minds, focusing on Cognitive Networks and the future of AI-driven technology in the Amaravati region.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white hover:border-ieee-accent hover:bg-ieee-blue/20 transition-all shadow-lg"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white hover:border-ieee-accent hover:bg-ieee-blue/20 transition-all shadow-lg"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white hover:border-ieee-accent hover:bg-ieee-blue/20 transition-all shadow-lg"><i class="fab fa-instagram"></i></a>
+                    </div>
                 </div>
 
                 <!-- Quick Links -->
-                <div>
-                    <h4 class="text-lg font-semibold mb-4 text-blue-400 uppercase tracking-wider">Quick Links</h4>
-                    <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="#about" class="hover:text-white transition-colors">About UDGAMA</a></li>
-                        <li><a href="#events" class="hover:text-white transition-colors">Event Details</a></li>
-                        <li><a href="#policies" class="hover:text-white transition-colors">Terms & Conditions</a></li>
-                        <li><a href="#policies" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                <div class="md:col-span-3 md:col-start-6">
+                    <h4 class="text-white font-bold mb-6 text-sm tracking-widest uppercase">Navigation</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#about" class="hover:text-ieee-accent transition-colors flex items-center gap-2"><i class="fas fa-angle-right text-xs text-ieee-blue"></i> About Event</a></li>
+                        <li><a href="#schedule" class="hover:text-ieee-accent transition-colors flex items-center gap-2"><i class="fas fa-angle-right text-xs text-ieee-blue"></i> Full Schedule</a></li>
+                        <li><a href="#tracks" class="hover:text-ieee-accent transition-colors flex items-center gap-2"><i class="fas fa-angle-right text-xs text-ieee-blue"></i> Competitions</a></li>
+                        <li><a href="#legal" class="hover:text-ieee-accent transition-colors flex items-center gap-2"><i class="fas fa-angle-right text-xs text-ieee-blue"></i> Legal Policies</a></li>
                     </ul>
                 </div>
 
-                <!-- Contact Info (CRITICAL FOR RAZORPAY) -->
-                <div>
-                    <h4 class="text-lg font-semibold mb-4 text-blue-400 uppercase tracking-wider">Contact Us</h4>
-                    <ul class="space-y-3 text-sm text-gray-400">
-                        <li class="flex items-start">
-                            <svg class="h-5 w-5 text-gray-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                            <span>
-                                <strong>Operating Address:</strong><br>
-                                IEEE Guntur Subsection Office,<br>
-                                Guntur, Andhra Pradesh, India
+                <!-- Verified Contact (CRITICAL for Razorpay Gateway Approval) -->
+                <div class="md:col-span-4">
+                    <h4 class="text-white font-bold mb-6 text-sm tracking-widest uppercase">Verified Contact</h4>
+                    <ul class="space-y-4 text-sm text-gray-300 bg-white/5 p-6 rounded-2xl border border-white/10 shadow-lg">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-8 h-8 rounded-full bg-ieee-accent/20 flex items-center justify-center shrink-0 border border-ieee-accent/30"><i class="fas fa-map-marker-alt text-ieee-accent text-xs"></i></div>
+                            <span class="leading-relaxed">
+                                <strong class="text-white block mb-1 text-xs tracking-wider uppercase">Operating Address</strong>
+                                IEEE Guntur Subsection,<br>
+                                C/O Chalapathi Institute of Technology,<br>
+                                Guntur, Andhra Pradesh, India - 522034
                             </span>
                         </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-gray-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                            <a href="mailto:support@ieeeguntursubsection.org" class="hover:text-white transition-colors">support@ieeeguntursubsection.org</a>
+                        <li class="flex items-center gap-4 pt-4 border-t border-white/10">
+                            <div class="w-8 h-8 rounded-full bg-ieee-accent/20 flex items-center justify-center shrink-0 border border-ieee-accent/30"><i class="fas fa-envelope text-ieee-accent text-xs"></i></div>
+                            <a href="mailto:sac@ieeehyd.org" class="hover:text-white transition-colors">sac@ieeehyd.org</a>
                         </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-gray-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                            <span>+91 9542 297568 (Support)</span>
+                        <li class="flex items-start gap-4 pt-4 border-t border-white/10">
+                            <div class="mt-1 w-8 h-8 rounded-full bg-ieee-accent/20 flex items-center justify-center shrink-0 border border-ieee-accent/30"><i class="fas fa-phone-alt text-ieee-accent text-xs"></i></div>
+                            <div>
+                                <span class="block mb-1">+91 94403 22685 <span class="text-gray-500 text-xs ml-1">(Dr. Krishna)</span></span>
+                                <span>+91 90105 03595 <span class="text-gray-500 text-xs ml-1">(Mr. Sudhakar)</span></span>
+                            </div>
                         </li>
                     </ul>
                 </div>
             </div>
             
-            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-                <p>&copy; 2026 IEEE Guntur Subsection. All rights reserved.</p>
-                <p class="mt-2 md:mt-0">Not an official IEEE global website. Maintained by the local subsection.</p>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 IEEE Guntur Subsection. All Rights Reserved.</p>
+                <div class="flex items-center gap-4 mt-4 md:mt-0">
+                    <span>Designed for UDGAMA 2026 Congress</span>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- CSS for custom scrollbar in policy areas -->
-    <style>
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const navBg = document.getElementById('nav-bg');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navBg.classList.remove('opacity-0');
+                navBg.classList.add('opacity-100');
+                navbar.classList.remove('border-transparent');
+                navbar.classList.add('border-white/10');
+            } else {
+                navBg.classList.add('opacity-0');
+                navBg.classList.remove('opacity-100');
+                navbar.classList.add('border-transparent');
+                navbar.classList.remove('border-white/10');
+            }
+            
+            reveal();
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        let menuOpen = false;
+
+        btn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                menu.classList.remove('hidden');
+                setTimeout(() => menu.classList.remove('opacity-0'), 10);
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.add('opacity-0');
+                setTimeout(() => menu.classList.add('hidden'), 300);
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                menu.classList.add('opacity-0');
+                setTimeout(() => menu.classList.add('hidden'), 300);
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
         }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f1f1; 
-            border-radius: 4px;
+        // Trigger once on load
+        reveal();
+
+        // Countdown Timer (Target: Aug 7, 2026 08:30:00)
+        const countDownDate = new Date("Aug 7, 2026 08:30:00").getTime();
+
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("countdown").innerHTML = "<div class='text-2xl text-ieee-accent font-bold'>The Congress Has Begun!</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+        }, 1000);
+
+        // Schedule Tab Switcher
+        function switchTab(tabId) {
+            // Remove active classes
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-white', 'bg-gradient-to-r', 'from-ieee-blue', 'to-ieee-blue/60', 'border-ieee-blue', 'shadow-lg');
+                btn.classList.add('text-gray-400', 'border-transparent');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Add active class to clicked tab
+            const clickedBtn = event.currentTarget;
+            clickedBtn.classList.remove('text-gray-400', 'border-transparent');
+            clickedBtn.classList.add('active', 'text-white', 'bg-gradient-to-r', 'from-ieee-blue', 'to-ieee-blue/60', 'border-ieee-blue', 'shadow-lg');
+            
+            document.getElementById(tabId).classList.add('active');
         }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1; 
-            border-radius: 4px;
+
+        // Accordion functionality for Legal section
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            
+            // Close others
+            document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                if(otherItem !== item && otherItem.classList.contains('active')) {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.accordion-icon').classList.remove('text-white');
+                    otherItem.querySelector('.accordion-icon').classList.add('text-ieee-accent');
+                }
+            });
+
+            // Toggle current
+            item.classList.toggle('active');
+            
+            const icon = item.querySelector('.accordion-icon');
+            if(item.classList.contains('active')) {
+                icon.classList.remove('text-ieee-accent');
+                icon.classList.add('text-white');
+            } else {
+                icon.classList.remove('text-white');
+                icon.classList.add('text-ieee-accent');
+            }
         }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8; 
-        }
-    </style>
+    </script>
 </body>
 </html>
